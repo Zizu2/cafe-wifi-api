@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cafe & Wifi API</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 16px; color: #222; }
+        table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+        th { background: #f4f4f4; }
+        code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to the Cafe & Wifi API</h1>
+    <p>A REST API for London cafes that are good for working: wifi, sockets, toilets and coffee prices. All responses are JSON.</p>
+    <p>Try it in your browser: <a href="/random">/random</a> &middot; <a href="/all">/all</a> &middot; <a href="/search?loc=Peckham">/search?loc=Peckham</a></p>
+
+    <table>
+        <tr><th>Method</th><th>Endpoint</th><th>Input</th><th>Returns</th></tr>
+        <tr><td>GET</td><td><code>/random</code></td><td>&mdash;</td><td>One random cafe</td></tr>
+        <tr><td>GET</td><td><code>/all</code></td><td>&mdash;</td><td>All cafes, sorted by name</td></tr>
+        <tr><td>GET</td><td><code>/search?loc=Peckham</code></td><td>Query param <code>loc</code> (any capitalisation)</td><td>Cafes at that location, or 404</td></tr>
+        <tr><td>POST</td><td><code>/add</code></td><td>Form fields: <code>name</code>, <code>map_url</code>, <code>img_url</code>, <code>loc</code>, <code>seats</code> (required); <code>sockets</code>, <code>toilet</code>, <code>wifi</code>, <code>calls</code> (true/false); <code>coffee_price</code></td><td>201 with the new id; 400 if fields are missing; 409 if the name exists</td></tr>
+        <tr><td>PATCH</td><td><code>/update-price/&lt;id&gt;?new_price=£3.00</code></td><td>Cafe id in the path, <code>new_price</code> query param</td><td>200, 400 or 404</td></tr>
+        <tr><td>DELETE</td><td><code>/report-closed/&lt;id&gt;?api-key=...</code></td><td>Cafe id in the path, <code>api-key</code> query param or header</td><td>200, 403 (wrong key) or 404</td></tr>
+    </table>
+</body>
+</html>
